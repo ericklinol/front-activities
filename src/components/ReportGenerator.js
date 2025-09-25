@@ -23,7 +23,13 @@ export default function ReportGenerator() {
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', `actividades.${type === 'pdf' ? 'pdf' : 'xlsx'}`);
+
+            let extension = "bin";
+            if (type === "pdf") extension = "pdf";
+            else if (type === "excel") extension = "xlsx";
+            else if (type === "word") extension = "docx";
+
+            link.setAttribute('download', `actividades.${extension}`);
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -44,6 +50,9 @@ export default function ReportGenerator() {
                 </Button>
                 <Button type="default" onClick={() => onGenerate('excel')}>
                     Descargar Excel
+                </Button>
+                <Button type="dashed" onClick={() => onGenerate('word')}>
+                    Descargar Word
                 </Button>
             </Space>
         </div>
